@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run NuSMV",
+      "type": "shell",
+      "command": "& 'C:\\Users\\Tung\\Downloads\\NuSMV-2.7.1-win64\\NuSMV-2.7.1-win64\\bin\\NuSMV.exe' '${workspaceFolder}\\test.smv' | Where-Object { $_ -notmatch '^\\*\\*\\*' -and $_ -notmatch '^This is NuSMV' -and $_.Trim() -ne '' }",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": {
+        "clear": true,
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false
+      }
+    }
+  ]
+}
