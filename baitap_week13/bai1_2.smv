@@ -1,0 +1,21 @@
+MODULE main
+
+VAR
+    st : {RED, GREEN, YELLOW};
+
+ASSIGN
+    init(st) := RED;
+    next(st) := case
+        st = RED : GREEN;
+        -- st = GREEN : YELLOW;
+        st = GREEN : RED;
+        st = YELLOW : RED;
+    esac;
+
+DEFINE
+    g := st = GREEN;
+    r := st = RED;
+    y := st = YELLOW;
+
+LTLSPEC G (g -> X y)
+LTLSPEC G F g

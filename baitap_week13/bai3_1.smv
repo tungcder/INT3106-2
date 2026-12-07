@@ -1,0 +1,21 @@
+MODULE main
+VAR
+  use_a : boolean;
+  use_b : boolean;
+
+ASSIGN
+  init(use_a) := FALSE;
+  init(use_b) := FALSE;
+
+  next(use_a) := case
+    !use_a & !use_b : {TRUE, FALSE};
+    TRUE            : FALSE;
+  esac;
+
+  next(use_b) := case
+    !use_a & !use_b : {TRUE, FALSE};
+    TRUE            : FALSE;
+  esac;
+
+-- Kiểm tra A và B không dùng thiết bị cùng lúc
+INVARSPEC !(use_a & use_b)
